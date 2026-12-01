@@ -112,8 +112,8 @@
 
   host.innerHTML = `
     <aside class="wb-sidebar">
-      <a class="wb-brand" href="admin.html" aria-label="우봉라이프 대시보드">
-        <b aria-hidden="true">W</b><span>우봉라이프</span>
+      <a class="wb-brand" href="admin.html" aria-label="DEMO 대시보드">
+        <b aria-hidden="true">W</b><span>DEMO</span>
       </a>
 
       <nav class="wb-side-nav" aria-label="관리자 메뉴">

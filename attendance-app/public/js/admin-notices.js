@@ -674,7 +674,7 @@ async function loadEditor() {
 
     $("noticeEditorTitle").textContent = "공지 수정";
     $("noticeTopbarTitle").textContent = "공지 수정";
-    document.title = "공지 수정 | 우봉라이프";
+    document.title = "공지 수정 | DEMO";
 
     $("noticeTitleInput").value = data.title || "";
     $("noticeContentInput").value = data.content || "";
@@ -799,7 +799,7 @@ async function saveEditor(asDraft = false) {
 
     $("noticeEditorTitle").textContent = "공지 수정";
     $("noticeTopbarTitle").textContent = "공지 수정";
-    document.title = "공지 수정 | 우봉라이프";
+    document.title = "공지 수정 | DEMO";
 
     if (status === "임시저장") {
       setMessage("임시저장되었습니다.");

@@ -94,9 +94,9 @@ function renderSidebarItem([label, icon, target]) {
 if (sidebarHost) {
   sidebarHost.innerHTML = `
     <aside class="wb-sidebar">
-      <a class="wb-brand" href="admin.html" aria-label="우봉라이프 대시보드">
+      <a class="wb-brand" href="admin.html" aria-label="DEMO 대시보드">
         <b aria-hidden="true">W</b>
-        <span>우봉라이프</span>
+        <span>DEMO</span>
       </a>
 
       <nav class="wb-menu" aria-label="관리자 메뉴">

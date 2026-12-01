@@ -1,0 +1,227 @@
+/* =========================
+  모바일 공통 하단바
+  - #bottomNav를 통해 JS로 삽입됨
+========================= */
+
+:root {
+  --bottom-nav-height: 72px;
+  --safe-bottom:
+    max(
+      env(safe-area-inset-bottom),
+      8px
+    );
+}
+
+#bottomNav {
+  position: fixed;
+  z-index: 1000;
+
+  left: 50%;
+  right: auto;
+  bottom: 0;
+
+  transform: translateX(-50%);
+
+  width: 100%;
+  max-width: 430px;
+  height:
+    calc(
+      var(--bottom-nav-height) +
+      var(--safe-bottom)
+    );
+
+  background: #ffffff;
+}
+
+.bottom-nav {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  align-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  padding:
+    6px
+    8px
+    calc(6px + var(--safe-bottom));
+
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+
+  box-sizing: border-box;
+
+  box-shadow:
+    0 -4px 18px
+    rgb(15 23 42 / 6%);
+}
+.nav-item {
+  width: 100%;
+  height: 100%;
+
+  border-radius: 14px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+
+  color: #9ca3af;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  text-align: center;
+}
+
+.nav-icon {
+  font-size: 18px;
+  line-height: 20px;
+}
+
+.nav-label {
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.nav-item.active {
+  color: #111827;
+  background: #f3f4f6;
+}
+
+.nav-item:active {
+  transform: scale(0.96);
+}
+
+/* 작은 기기 대응 */
+@media (max-height: 740px) {
+  :root {
+    --bottom-nav-height: 66px;
+  }
+
+  .bottom-nav {
+    padding: 4px 7px calc(4px + env(safe-area-inset-bottom));
+  }
+
+  .nav-item {
+    border-radius: 12px;
+    gap: 2px;
+  }
+
+  .nav-icon {
+    font-size: 17px;
+    line-height: 19px;
+  }
+
+  .nav-label {
+    font-size: 10px;
+    line-height: 14px;
+  }
+}
+
+/* ===============================
+   👵 큰글자 모드 (간편 간판 모드)
+=============================== */
+body.large-mode {
+  /* 전체 폰트 크기 강제 상향 */
+  font-size: 18px !important;
+}
+
+/* 주요 제목 더 크게 */
+body.large-mode h1 {
+  font-size: 32px !important;
+}
+body.large-mode h2 {
+  font-size: 24px !important;
+}
+
+/* 출근/퇴근 메인 버튼 더 크고 확실하게! */
+body.large-mode #attendanceBtn {
+  height: 80px !important;
+  font-size: 24px !important;
+  font-weight: 900 !important;
+}
+
+/* 출근부 달력 날짜 글씨 키우기 */
+body.large-mode .calendar-day {
+  font-size: 16px !important;
+}
+body.large-mode .day-number,
+body.large-mode .today-number {
+  width: 32px !important;
+  height: 32px !important;
+}
+
+/* ===============================
+   모바일 화면 하단 가림 방지
+=============================== */
+
+.phone {
+  min-height: 100dvh;
+  box-sizing: border-box;
+}
+
+.phone > main {
+  box-sizing: border-box;
+
+  /*
+    마지막 내용이 고정 하단 메뉴 위까지
+    충분히 올라오도록 여백을 확보합니다.
+  */
+  padding-bottom:
+    calc(
+      var(--bottom-nav-height) +
+      var(--safe-bottom) +
+      28px
+    ) !important;
+
+  scroll-padding-bottom:
+    calc(
+      var(--bottom-nav-height) +
+      var(--safe-bottom) +
+      28px
+    );
+}
+
+/* 기존 A+ 또는 돋보기 아이콘 숨김 */
+.font-size-btn .font-icon {
+  display: none;
+}
+
+/* 공통 글자 크기 버튼 */
+.font-size-btn {
+  min-width: 78px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.font-size-btn:active {
+  transform: scale(0.96);
+}
+
+body.large-mode .font-size-btn {
+  background: #111827;
+  border-color: #111827;
+  color: #ffffff;
+}
+
+/* 큰글자에서도 하단 메뉴가 과도하게 커지지 않게 유지 */
+body.large-mode .nav-label {
+  font-size: 12px !important;
+}
+
+body.large-mode .nav-icon {
+  font-size: 19px !important;
+}

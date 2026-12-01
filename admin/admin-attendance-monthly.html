@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  />
+  <title>월간 출근부 | 우봉라이프</title>
+
+  <link rel="stylesheet" href="../public/css/common.css" />
+  <link rel="stylesheet" href="../public/css/pc.css" />
+  <link rel="stylesheet" href="../public/css/admin.css" />
+  <link rel="stylesheet" href="../public/css/admin-attendance.css" />
+  <link rel="stylesheet" href="../public/css/admin-attendance-monthly.css" />
+</head>
+
+<body data-admin-page="attendance-monthly">
+  <div class="admin-layout">
+    <div id="adminSidebar"></div>
+
+    <main class="main">
+      <header class="top-header shared-topbar">
+        <strong class="shared-topbar-title">월간 출근부</strong>
+
+        <div class="shared-page-actions">
+          <button type="button" id="monthlyDownloadBtn">
+            엑셀 다운로드
+          </button>
+        </div>
+
+        <div class="header-actions"></div>
+      </header>
+
+      <div class="at-page monthly-page">
+        <section class="at-heading">
+          <div>
+            <h1>월간 출근부</h1>
+            <p>직원별 근무 기록과 연차 사용 내역을 확인하고 출력하세요.</p>
+          </div>
+
+          <a class="monthly-print-link" href="#monthlyPrintPanel">
+            출근부 출력 ↓
+          </a>
+        </section>
+
+        <nav class="at-tabs" aria-label="출퇴근 관리 메뉴">
+          <a href="admin-attendance.html">오늘 출퇴근 현황</a>
+          <a href="admin-attendance-issue.html">지각·미출근 관리</a>
+          <a href="admin-attendance-monthly.html" aria-current="page">
+            월간 출근부
+          </a>
+          <a href="admin-attendance-edit.html">출퇴근 기록 수정</a>
+        </nav>
+
+        <section class="at-panel monthly-filters" aria-label="조회 조건">
+          <label for="monthFilter">
+            <span>조회 월</span>
+            <input type="month" id="monthFilter" />
+          </label>
+
+          <label for="monthlyWorkplaceFilter">
+            <span>근무지</span>
+            <select id="monthlyWorkplaceFilter">
+              <option value="all">전체 근무지</option>
+            </select>
+          </label>
+
+          <label for="monthlySearchInput" class="monthly-search">
+            <span>직원 검색</span>
+            <input
+              type="search"
+              id="monthlySearchInput"
+              placeholder="이름, 소속, 근무지 검색"
+              autocomplete="off"
+            />
+          </label>
+        </section>
+
+        <section class="at-stats monthly-stats" aria-label="월간 요약">
+          <article class="at-stat at-blue">
+            <span>출근 직원</span>
+            <div>
+              <strong id="summaryEmployeeCount">—</strong>
+              <small>명</small>
+            </div>
+          </article>
+
+          <article class="at-stat at-green">
+            <span>전체 출근 기록</span>
+            <div>
+              <strong id="summaryAttendanceCount">—</strong>
+              <small>일</small>
+            </div>
+          </article>
+
+          <article class="at-stat at-amber">
+            <span>지각</span>
+            <div>
+              <strong id="summaryLateCount">—</strong>
+              <small>회</small>
+            </div>
+          </article>
+
+          <article class="at-stat monthly-purple">
+            <span>연차 사용자</span>
+            <div>
+              <strong id="summaryLeaveEmployeeCount">—</strong>
+              <small>명</small>
+            </div>
+          </article>
+
+          <article class="at-stat monthly-purple">
+            <span>연차 사용일</span>
+            <div>
+              <strong id="summaryLeaveDayCount">—</strong>
+              <small>일</small>
+            </div>
+          </article>
+        </section>
+
+        <section
+          class="at-panel monthly-print-panel"
+          id="monthlyPrintPanel"
+          aria-labelledby="monthlyPrintTitle"
+        >
+          <div class="at-panel-head">
+            <div>
+              <h2 id="monthlyPrintTitle">월간 출근부 출력</h2>
+              <p class="monthly-description">
+                위에서 선택한 조회 월을 기준으로 출력합니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="monthly-print-grid">
+            <div class="monthly-print-card">
+              <div class="monthly-print-card-heading">
+                <span class="monthly-print-mark" aria-hidden="true">01</span>
+                <div>
+                  <h3>직원별 출근부</h3>
+                  <p>출력할 직원을 검색하고 선택하세요.</p>
+                </div>
+              </div>
+
+              <label for="employeePrintSearchInput">직원 이름 검색</label>
+              <input
+                type="search"
+                id="employeePrintSearchInput"
+                placeholder="직원 이름 입력"
+                autocomplete="off"
+              />
+
+              <label for="employeePrintSelect">출력할 직원</label>
+              <select id="employeePrintSelect">
+                <option value="">직원을 선택하세요</option>
+              </select>
+
+              <button type="button" id="employeeMonthlyPrintBtn">
+                직원 출근부 출력
+              </button>
+            </div>
+
+            <div class="monthly-print-card">
+              <div class="monthly-print-card-heading">
+                <span class="monthly-print-mark" aria-hidden="true">02</span>
+                <div>
+                  <h3>현장별 출근부</h3>
+                  <p>선택한 현장의 월간 출근부를 출력합니다.</p>
+                </div>
+              </div>
+
+              <label for="workplacePrintSelect">출력할 현장</label>
+              <select id="workplacePrintSelect">
+                <option value="">현장을 선택하세요</option>
+              </select>
+
+              <button type="button" id="workplaceMonthlyPrintBtn">
+                현장 출근부 출력
+              </button>
+            </div>
+          </div>
+        </section>
+
+
+        <section class="at-panel" aria-labelledby="monthlyEmployeeTableTitle">
+          <div class="monthly-view-switch" role="group" aria-label="목록 선택">
+            <button
+              type="button"
+              class="monthly-view-tab active"
+              data-monthly-view="attendance"
+            >
+              출근 직원
+              <span id="attendanceEmployeeBadge">0</span>
+            </button>
+
+            <button
+              type="button"
+              class="monthly-view-tab"
+              data-monthly-view="leave"
+            >
+              연차 사용자
+              <span id="leaveEmployeeBadge">0</span>
+            </button>
+          </div>
+
+          <div class="at-panel-head">
+            <div>
+              <h2 id="monthlyEmployeeTableTitle">이번 달 출근 직원</h2>
+              <p id="monthlyEmployeeTableDescription" class="monthly-description">
+                선택한 달에 실제 출근 기록이 있는 직원만 표시됩니다.
+              </p>
+            </div>
+
+            <span id="monthlyResultCount" class="monthly-result-count">0명</span>
+          </div>
+
+          <div
+            class="at-table-scroll"
+            role="region"
+            aria-label="월간 직원 출근 기록"
+            tabindex="0"
+          >
+            <table class="at-table monthly-record-table">
+              <thead>
+                <tr>
+                  <th scope="col">직원</th>
+                  <th scope="col">소속</th>
+                  <th scope="col">근무지</th>
+                  <th scope="col">출근일수</th>
+                  <th scope="col">지각</th>
+                  <th scope="col">연차</th>
+                  <th scope="col">총 근무시간</th>
+                  <th scope="col">최근 출근일</th>
+                  <th scope="col">관리</th>
+                </tr>
+              </thead>
+
+              <tbody id="monthlyEmployeeTableBody">
+                <tr>
+                  <td colspan="9" class="empty-table-cell">
+                    월간 출근 정보를 불러오는 중입니다.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../public/js/common.js"></script>
+  <script type="module" src="../public/js/pc.js"></script>
+  <script
+    type="module"
+    src="../public/js/admin-attendance-monthly.js?v=55"
+  ></script>
+</body>
+</html>

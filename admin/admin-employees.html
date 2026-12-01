@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="
+      width=device-width,
+      initial-scale=1,
+      viewport-fit=cover
+    "
+  >
+  <title>직원 관리 | 관리자</title>
+
+  <link rel="stylesheet" href="../public/css/common.css" />
+  <link rel="stylesheet" href="../public/css/pc.css" />
+  <link rel="stylesheet" href="../public/css/admin.css" />
+  <link rel="stylesheet" href="../public/css/admin-employees.css" />
+</head>
+
+<body data-admin-page="employees">
+  <div class="admin-layout">
+    <div id="adminSidebar"></div>
+
+    <main class="main">
+      <header class="top-header shared-topbar">
+        <strong class="shared-topbar-title">직원 관리</strong>
+        <div class="shared-page-actions"></div>
+        <div class="header-actions"></div>
+      </header>
+
+      <div class="em-page">
+        <section class="em-heading">
+          <div class="em-heading-copy">
+            <h1>직원 관리</h1>
+            <p>직원 정보와 앱 사용 승인, 근무 배정을 한곳에서 관리하세요.</p>
+          </div>
+        </section>
+
+        <section class="em-summary" aria-label="직원 현황">
+          <article class="em-stat">
+            <span class="em-art em-art-total" aria-hidden="true"></span>
+            <div>
+              <h2>전체 직원</h2>
+              <p><strong id="totalEmployeeCount">0</strong><span>명</span></p>
+            </div>
+          </article>
+
+          <article class="em-stat">
+            <span class="em-art em-art-active" aria-hidden="true"></span>
+            <div>
+              <h2>활성 직원</h2>
+              <p><strong id="activeEmployeeCount">0</strong><span>명</span></p>
+            </div>
+          </article>
+
+          <article class="em-stat">
+            <span class="em-art em-art-place" aria-hidden="true"></span>
+            <div>
+              <h2>근무지 미배정</h2>
+              <p><strong id="unassignedEmployeeCount">0</strong><span>명</span></p>
+            </div>
+          </article>
+
+          <article class="em-stat">
+            <span class="em-art em-art-approval" aria-hidden="true"></span>
+            <div>
+              <h2>앱 승인 대기</h2>
+              <p><strong id="emPendingSummary">—</strong><span>명</span></p>
+            </div>
+          </article>
+        </section>
+
+        <section class="em-panel em-approval-panel">
+          <div class="em-panel-heading">
+            <div class="em-title-group">
+              <h2>앱 승인 대기</h2>
+              <span id="appApprovalPendingCount" class="em-count">—</span>
+              <p>등록된 직원의 앱 사용 요청을 확인하세요.</p>
+            </div>
+          </div>
+
+          <div id="appApprovalPendingList" class="em-approval-list">
+            <p class="app-approval-empty">
+              승인 대기 직원을 불러오는 중입니다.
+            </p>
+          </div>
+        </section>
+
+        <section class="em-panel">
+          <div class="em-panel-heading">
+            <div class="em-title-group">
+              <h2>직원 목록</h2>
+              <span id="employeeListCount" class="em-count">0명</span>
+            </div>
+
+            <button
+              id="headerUnassignedFilterBtn"
+              class="em-outline"
+              type="button"
+              aria-pressed="false"
+            >
+              근무 미배정
+              <strong id="headerUnassignedCount">0명</strong>
+            </button>
+
+            <button id="employeeAddBtn" class="em-primary" type="button">
+              + 직원 등록
+            </button>
+          </div>
+
+          <div class="em-status-tabs" role="group" aria-label="직원 상태 선택">
+            <button type="button" data-em-status="all" aria-pressed="true">
+              전체 <span id="emAllTabCount">0</span>
+            </button>
+            <button type="button" data-em-status="active" aria-pressed="false">
+              활성 <span id="emActiveTabCount">0</span>
+            </button>
+            <button type="button" data-em-status="inactive" aria-pressed="false">
+              비활성 <span id="inactiveEmployeeCount">0</span>
+            </button>
+          </div>
+
+          <div class="em-filters">
+            <label class="em-field em-search">
+              <span>직원 검색</span>
+              <input
+                id="employeeSearchInput"
+                type="search"
+                placeholder="이름 또는 연락처 검색"
+                autocomplete="off"
+              />
+            </label>
+
+            <label class="em-field">
+              <span>소속</span>
+              <select id="employeeDepartmentFilter">
+                <option value="all">전체 소속</option>
+                <option value="unassigned">소속 미지정</option>
+              </select>
+            </label>
+
+            <label class="em-field">
+              <span>직급</span>
+              <select id="employeePositionFilter">
+                <option value="all">전체 직급</option>
+                <option value="unassigned">직급 미지정</option>
+              </select>
+            </label>
+
+            <label class="em-field">
+              <span>배정 지역</span>
+              <select id="employeeRegionFilter">
+                <option value="all">전체 지역</option>
+              </select>
+            </label>
+
+            <label class="em-field">
+              <span>근무 시간대</span>
+              <select id="employeeShiftFilter">
+                <option value="all">전체 근무 시간대</option>
+                <option value="unassigned">시간대 미배정</option>
+              </select>
+            </label>
+
+            <label class="em-field">
+              <span>상태</span>
+              <select id="employeeStatusFilter">
+                <option value="all">전체 상태</option>
+                <option value="active">활성</option>
+                <option value="pending">대기</option>
+                <option value="inactive">비활성</option>
+                <option value="resigned">퇴사</option>
+              </select>
+            </label>
+
+            <button id="emResetFilters" class="em-outline" type="button">
+              초기화
+            </button>
+          </div>
+
+          <div class="em-filter-bottom">
+            <label class="em-check-filter">
+              <input id="unassignedOnlyCheck" type="checkbox" />
+              근무지 또는 시간대 미배정만 보기
+            </label>
+            <span>배정 지역을 누르면 근무지를 수정할 수 있습니다.</span>
+          </div>
+
+          <div
+            class="em-table-scroll"
+            role="region"
+            aria-label="직원 목록"
+            tabindex="0"
+          >
+            <table class="em-table">
+              <colgroup>
+                <col style="width:110px" />
+                <col style="width:145px" />
+                <col style="width:130px" />
+                <col style="width:130px" />
+                <col style="width:180px" />
+                <col style="width:210px" />
+                <col style="width:85px" />
+                <col style="width:160px" />
+              </colgroup>
+
+              <thead>
+                <tr>
+                  <th scope="col">이름</th>
+                  <th scope="col">연락처</th>
+                  <th scope="col">직급 · 권한</th>
+                  <th scope="col">소속</th>
+                  <th scope="col">근무 시간대</th>
+                  <th scope="col">배정 지역</th>
+                  <th scope="col">상태</th>
+                  <th scope="col">관리</th>
+                </tr>
+              </thead>
+
+              <tbody id="employeeTableBody">
+                <tr>
+                  <td colspan="8" class="empty-table">
+                    직원 정보를 불러오는 중입니다.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="employeeModal" class="employee-modal">
+    <div class="employee-modal-panel">
+      <div class="employee-modal-header">
+        <h2>직원 등록</h2>
+        <button id="employeeModalCloseBtn" type="button">×</button>
+      </div>
+
+      <form id="employeeForm" class="employee-form">
+        <label>
+          직원명
+          <input id="employeeNameInput" type="text" required />
+        </label>
+
+        <label>
+          연락처
+          <input id="employeePhoneInput" type="tel" placeholder="01012345678" required />
+        </label>
+
+        <label>
+          직급
+
+          <select id="employeePositionInput">
+            <option value="">
+              직급 미지정
+            </option>
+          </select>
+        </label>
+
+        <label>
+          앱 사용 권한
+
+          <select id="employeeRoleInput">
+            <option value="employee">
+              일반 직원 권한
+            </option>
+
+            <option value="team_lead">
+              팀장 권한
+            </option>
+          </select>
+
+          <small>
+            팀장 권한은 청소 점검표와 비품 요청 기능을 사용할 수 있습니다.
+          </small>
+        </label>
+
+        <label>
+          소속
+
+          <select id="employeeDepartmentInput">
+            <option value="">
+              소속 미지정
+            </option>
+          </select>
+        </label>
+
+        <label>
+          근무 시간대
+
+          <select
+            id="employeeShiftInput"
+            disabled
+          >
+            <option value="">
+              지역을 먼저 선택해 주세요
+            </option>
+          </select>
+
+          <small>
+            선택한 지역에 등록된 시간대만 표시됩니다.
+          </small>
+        </label>
+
+        <label>
+          상태
+          <select id="employeeStatusInput">
+            <option value="active">활성</option>
+            <option value="pending">대기</option>
+            <option value="inactive">비활성</option>
+            <option value="resigned">퇴사</option>
+          </select>
+        </label>
+
+        <label>
+          배정 지역
+          <select id="employeeWorkplaceInput">
+            <option value="">미배정</option>
+          </select>
+        </label>
+
+        <label class="full">
+          관리자 메모
+          <textarea id="employeeMemoInput" rows="4"></textarea>
+        </label>
+
+        <div class="employee-form-actions">
+          <button id="employeeCancelBtn" type="button" class="ghost-btn">취소</button>
+          <button type="submit" class="common-header-primary-button">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+    <!-- 근무지 빠른 배정 팝업 -->
+  <div id="quickAssignModal" class="quick-assign-modal"aria-hidden="true" >
+    <div class="quick-assign-panel">
+      <header class="quick-assign-header">
+        <div>
+          <p>QUICK ASSIGN</p>
+          <h2 id="quickAssignTitle">
+            근무지 배정
+          </h2>
+
+          <span id="quickAssignEmployeeName">
+            직원명
+          </span>
+        </div>
+
+        <button
+          id="quickAssignCloseBtn"
+          type="button"
+        >
+          ×
+        </button>
+      </header>
+
+      <div
+        id="quickAssignOptionList"
+        class="quick-assign-option-list"
+      ></div>
+
+      <footer class="quick-assign-actions">
+        <button
+          id="quickAssignCancelBtn"
+          type="button"
+        >
+          취소
+        </button>
+
+        <button
+          id="quickAssignSaveBtn"
+          type="button"
+        >
+          배정 저장
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../public/js/common.js"></script>
+  <script type="module" src="../public/js/pc.js?v=48"></script>
+  <script type="module" src="../public/js/admin-employees.js?v=50"></script>
+  <script type="module" src="../public/js/admin-app-approval.js?v=48" ></script> </body>
+</html>

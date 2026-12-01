@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  />
+  <title>지각·미출근 관리 | 우봉라이프</title>
+
+  <link rel="stylesheet" href="../public/css/common.css" />
+  <link rel="stylesheet" href="../public/css/pc.css" />
+  <link rel="stylesheet" href="../public/css/admin.css" />
+  <link rel="stylesheet" href="../public/css/admin-attendance.css" />
+  <link rel="stylesheet" href="../public/css/admin-attendance-issue.css" />
+</head>
+
+<body data-admin-page="attendance-issue">
+  <div class="admin-layout">
+    <div id="adminSidebar"></div>
+
+    <main class="main">
+      <header class="top-header shared-topbar">
+        <strong class="shared-topbar-title">지각·미출근 관리</strong>
+        <div class="shared-page-actions"></div>
+        <div class="header-actions"></div>
+      </header>
+
+      <div class="at-page issue-page">
+        <section class="at-heading">
+          <div>
+            <h1>지각·미출근 관리</h1>
+            <p id="todayDate">오늘 지각, 미출근, 위치 오류 직원을 확인합니다.</p>
+          </div>
+        </section>
+
+        <nav class="at-tabs" aria-label="출퇴근 관리 메뉴">
+          <a href="admin-attendance.html">오늘 출퇴근 현황</a>
+          <a href="admin-attendance-issue.html" aria-current="page">지각·미출근 관리</a>
+          <a href="admin-attendance-monthly.html">월간 출근부</a>
+          <a href="admin-attendance-edit.html">출퇴근 기록 수정</a>
+        </nav>
+
+        <!-- 숫자 카드를 누르면 해당 목록으로 이동합니다. -->
+        <nav class="at-stats issue-stats" aria-label="확인할 목록 바로가기">
+          <a class="at-stat at-amber" href="#issue-late">
+            <span>오늘 지각</span>
+            <div><strong id="issueLateCount">—</strong><small>명</small></div>
+          </a>
+
+          <a class="at-stat at-red" href="#issue-absent">
+            <span>오늘 미출근</span>
+            <div><strong id="issueAbsentCount">—</strong><small>명</small></div>
+          </a>
+
+          <a class="at-stat at-red" href="#issue-location">
+            <span>위치 오류 출근 시도</span>
+            <div><strong id="issueLocationCount">—</strong><small>건</small></div>
+          </a>
+
+          <a class="at-stat at-blue" href="#issue-repeat">
+            <span>반복 지각 직원</span>
+            <div><strong id="issueRepeatLateCount">—</strong><small>명</small></div>
+          </a>
+        </nav>
+
+        <section class="at-panel" id="issue-late" aria-labelledby="issue-late-title">
+          <div class="at-panel-head">
+            <h2 id="issue-late-title">오늘 지각 직원</h2>
+            <span class="issue-hint">예정 시각과 실제 출근 시각을 비교하고 사유를 기록하세요.</span>
+          </div>
+
+          <div class="at-table-scroll" role="region" aria-label="지각 직원 표" tabindex="0">
+            <table class="at-table issue-late-table">
+              <thead>
+                <tr>
+                  <th scope="col">직원명</th>
+                  <th scope="col">배정 지역</th>
+                  <th scope="col">예정 출근</th>
+                  <th scope="col">실제 출근</th>
+                  <th scope="col">지각 시간</th>
+                  <th scope="col">이번 달 지각</th>
+                  <th scope="col">지각 사유</th>
+                  <th scope="col">관리</th>
+                </tr>
+              </thead>
+              <tbody id="lateTableBody">
+                <tr><td colspan="8" class="at-empty">지각 직원을 불러오는 중입니다.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="at-panel" id="issue-absent" aria-labelledby="issue-absent-title">
+          <div class="at-panel-head">
+            <h2 id="issue-absent-title">오늘 미출근 직원</h2>
+            <span class="issue-hint">연락한 뒤 처리 상태를 변경하세요.</span>
+          </div>
+
+          <div class="at-table-scroll" role="region" aria-label="미출근 직원 표" tabindex="0">
+            <table class="at-table">
+              <thead>
+                <tr>
+                  <th scope="col">직원명</th>
+                  <th scope="col">배정 지역</th>
+                  <th scope="col">예정 출근</th>
+                  <th scope="col">연락처</th>
+                  <th scope="col">처리 상태</th>
+                  <th scope="col">관리</th>
+                </tr>
+              </thead>
+              <tbody id="absentTableBody">
+                <tr><td colspan="6" class="at-empty">미출근 직원을 불러오는 중입니다.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="issue-bottom">
+          <section class="at-panel" id="issue-location" aria-labelledby="issue-location-title">
+            <div class="at-panel-head">
+              <h2 id="issue-location-title">위치 오류 출근 시도</h2>
+            </div>
+            <div id="locationErrorList" class="issue-feed">
+              <p class="issue-loading">출근 시도 기록을 불러오는 중입니다.</p>
+            </div>
+          </section>
+
+          <section class="at-panel" id="issue-repeat" aria-labelledby="issue-repeat-title">
+            <div class="at-panel-head">
+              <h2 id="issue-repeat-title">반복 지각 직원</h2>
+            </div>
+            <div id="repeatLateList" class="issue-feed">
+              <p class="issue-loading">반복 지각 직원을 불러오는 중입니다.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 기존 JS는 이 요소에 open 클래스를 추가하거나 제거합니다. -->
+  <div class="issue-modal" id="reasonModal" role="dialog"
+       aria-modal="true" aria-labelledby="reasonModalTitle">
+    <div class="issue-modal-content">
+      <div class="issue-modal-header">
+        <h2 id="reasonModalTitle">지각 사유 기입</h2>
+        <button type="button" id="modalCloseBtn" aria-label="닫기">×</button>
+      </div>
+
+      <div class="issue-modal-body">
+        <div class="modal-employee-box">
+          <strong id="modalEmployeeName"></strong>
+          <p id="modalEmployeeInfo"></p>
+        </div>
+
+        <label for="reasonSelect">지각 사유</label>
+        <select id="reasonSelect">
+          <option value="미확인">미확인</option>
+          <option value="교통 지연">교통 지연</option>
+          <option value="개인 사유">개인 사유</option>
+          <option value="현장 이동 지연">현장 이동 지연</option>
+          <option value="관리자 확인">관리자 확인</option>
+          <option value="기타 직접 입력">기타 직접 입력</option>
+        </select>
+
+        <label for="reasonMemo">상세 메모</label>
+        <textarea id="reasonMemo" rows="4"
+          placeholder="확인한 내용이나 후속 조치를 입력하세요."></textarea>
+      </div>
+
+      <div class="issue-modal-footer">
+        <button type="button" id="modalCancelBtn">취소</button>
+        <button type="button" id="reasonSaveBtn">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../public/js/common.js"></script>
+  <script type="module" src="../public/js/pc.js"></script>
+  <script type="module" src="../public/js/admin-attendance-issue.js?v=2"></script>
+</body>
+</html>

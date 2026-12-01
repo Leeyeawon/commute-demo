@@ -1,0 +1,393 @@
+.sheet-header {
+  width: 100%;
+  height: 86px;
+  padding: 18px 20px 14px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+
+  background: #ffffff;
+  border-bottom: 1px solid #eceef2;
+}
+
+.sheet-header > div {
+  min-width: 0;
+}
+
+.page-label {
+  margin: 0 0 2px;
+  color: #8b95a1;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0;
+}
+
+.sheet-header h1 {
+  margin: 0;
+  color: #111827;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 28px;
+}
+
+.calendar-today-button {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #111827;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.sheet-main {
+  width: 100%;
+
+  height:
+    calc(
+      100dvh -
+      86px
+    );
+
+  min-height: 0;
+
+  padding:
+    14px
+    16px
+    calc(
+      var(--bottom-nav-height) +
+      var(--safe-bottom) +
+      32px
+    );
+
+  box-sizing: border-box;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+
+  scroll-padding-bottom:
+    calc(
+      var(--bottom-nav-height) +
+      var(--safe-bottom) +
+      32px
+    );
+
+  background: #f5f6f8;
+}
+
+.month-card {
+  position: relative;
+  padding: 16px;
+  margin-bottom: 14px;
+  border-radius: 22px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+.month-button {
+  width: 38px;
+  height: 38px;
+  border-radius: 14px;
+  background: #f3f4f6;
+  color: #111827;
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.month-picker-button {
+  min-width: 174px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: #f9fafb;
+  color: #111827;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.month-picker-button strong {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.month-emoji {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.month-picker-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+}
+
+.attendance-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.summary-card {
+  padding: 16px 12px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+}
+
+.summary-card p {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+.summary-card strong {
+  font-size: 19px;
+  color: #111827;
+}
+
+.summary-card.success strong {
+  color: #2563eb;
+}
+
+.calendar-card {
+  padding: 14px 12px 16px;
+  margin-bottom: 14px;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+.week-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 8px;
+}
+
+.week-row span {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #9ca3af;
+}
+
+.week-row span:first-child {
+  color: #ef4444;
+}
+
+.week-row span:last-child {
+  color: #2563eb;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 7px;
+}
+
+.calendar-day {
+  width: 100%;
+  min-height: 39px;
+  border-radius: 14px;
+  background: #f9fafb;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-day.empty {
+  background: transparent;
+  pointer-events: none;
+}
+
+.calendar-day.normal {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.calendar-day.late {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.calendar-day.etc {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.calendar-day.selected {
+  background: #f5f6f8;
+  color: #000000;
+}
+
+.day-number,
+.today-number {
+  width: 25px;
+  height: 25px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.today-number {
+  border: 2px solid #ef4444;
+  color: #ef4444;
+  background: #ffffff;
+}
+
+.calendar-day.selected .today-number {
+  border-color: 3px #f32c2c;
+  color: #000000;
+  background: transparent;
+}
+
+.attendance-list {
+  padding: 18px;
+  margin-bottom: 14px;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+.detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.detail-header h2 {
+  font-size: 18px;
+  line-height: 24px;
+  color: #111827;
+}
+
+.detail-badge {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.detail-badge.normal {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.detail-badge.late {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.detail-badge.etc {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detail-item {
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: #f9fafb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.detail-item span {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.detail-item strong {
+  font-size: 14px;
+  color: #111827;
+  text-align: right;
+}
+
+@media (max-width: 430px) {
+  .phone {
+    width: 100%;
+    height: 100dvh;
+    min-height: 100dvh;
+  }
+}
+
+.calendar-day.etc {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.detail-badge.etc {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.calendar-day.annual-leave {
+  background: #fef3c7;
+  color: #a16207;
+}
+
+.calendar-day.annual-leave.selected {
+  background: #fbbf24;
+  color: #78350f;
+  box-shadow:
+    inset 0 0 0 2px #d97706;
+}
+
+.detail-badge.annual-leave {
+  background: #fef3c7;
+  color: #a16207;
+}
+
+.attendance-list:last-child {
+  margin-bottom: 12px;
+}
+
+body.large-mode
+.sheet-header h1 {
+  font-size: 22px !important;
+  line-height: 29px;
+}
+
+body.large-mode
+.sheet-header .page-label {
+  font-size: 12px !important;
+}
+
+body.large-mode
+.sheet-header .font-size-btn {
+  font-size: 13px !important;
+}

@@ -1,97 +1,44 @@
-import supabase from "./supabase.js";
-import { getCurrentAdmin } from "./adminAuth.js";
+import { loginDemoEmployee } from "./employeeAuth.js";
 
-const adminLoginForm =
-  document.getElementById("adminLoginForm");
+const form = document.getElementById("phoneLoginForm");
+const nameInput = document.getElementById("userNameInput");
+const phoneInput = document.getElementById("phoneInput");
+const submitButton = document.getElementById("loginSubmitBtn");
 
-const adminEmailInput =
-  document.getElementById("adminEmailInput");
-
-const adminPasswordInput =
-  document.getElementById("adminPasswordInput");
-
-const adminLoginButton =
-  document.getElementById("adminLoginButton");
-
-const adminLoginMessage =
-  document.getElementById("adminLoginMessage");
-
-function showMessage(message, type = "error") {
-  if (!adminLoginMessage) return;
-
-  adminLoginMessage.textContent = message;
-  adminLoginMessage.className = `admin-login-message ${type}`;
+if (nameInput) {
+  nameInput.value = "테스트직원01";
+  nameInput.readOnly = true;
 }
 
-function setLoading(isLoading) {
-  if (!adminLoginButton) return;
-
-  adminLoginButton.disabled = isLoading;
-  adminLoginButton.textContent = isLoading
-    ? "로그인 확인 중..."
-    : "관리자 로그인";
+if (phoneInput) {
+  phoneInput.type = "text";
+  phoneInput.removeAttribute("pattern");
+  phoneInput.removeAttribute("inputmode");
+  phoneInput.value = "테스트연락처01";
+  phoneInput.readOnly = true;
 }
 
-/**
- * 이미 로그인한 관리자는 대시보드로 이동
- */
-async function checkExistingLogin() {
-  const admin = await getCurrentAdmin();
-
-  if (admin) {
-    location.replace("./admin.html");
-  }
+if (submitButton) {
+  submitButton.textContent = "테스트직원01로 입장";
 }
 
-adminLoginForm?.addEventListener("submit", async (event) => {
+const description = document.querySelector(".login-card > p");
+const guide = document.querySelector(".login-guide");
+
+if (description) {
+  description.textContent =
+    "실제 개인정보를 사용하지 않는 직원 앱 시연 화면입니다.";
+}
+
+if (guide) {
+  guide.textContent =
+    "아래 버튼을 누르면 테스트직원01로 입장합니다. 관리자 승인은 필요하지 않습니다.";
+}
+
+form?.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const email = adminEmailInput.value.trim();
-  const password = adminPasswordInput.value;
+  loginDemoEmployee();
 
-  if (!email || !password) {
-    showMessage("이메일과 비밀번호를 모두 입력해 주세요.");
-    return;
-  }
-
-  setLoading(true);
-  showMessage("");
-
-  try {
-    const { error: loginError } =
-      await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
-
-    if (loginError) {
-      throw loginError;
-    }
-
-    const admin = await getCurrentAdmin();
-
-    if (!admin) {
-      await supabase.auth.signOut();
-
-      showMessage(
-        "관리자 권한이 없거나 비활성화된 계정입니다."
-      );
-
-      return;
-    }
-
-    showMessage("로그인되었습니다.", "success");
-
-    location.replace("./admin.html");
-  } catch (error) {
-    console.error("관리자 로그인 실패:", error);
-
-    showMessage(
-      "이메일 또는 비밀번호를 확인해 주세요."
-    );
-  } finally {
-    setLoading(false);
-  }
+  location.replace("./index.html");
 });
-
-checkExistingLogin();

@@ -1,48 +1,46 @@
 import { demoUsers } from "./demo-data.js";
 
-const DEMO_LOGIN_KEY = "commute-demo:employee-login";
-const DEMO_TOKEN = "commute-demo-employee-01";
-
-function getDemoEmployee() {
-  const employee = demoUsers[0];
-
-  return {
-    ...employee,
-    job_title: employee.position,
-    status: "active",
-    app_approval_status: "approved",
-  };
-}
-
-function isDemoLoggedIn() {
-  // 첫 접속은 자동 입장합니다.
-  // 직접 로그아웃한 경우에만 로그인이 필요합니다.
-  return sessionStorage.getItem(DEMO_LOGIN_KEY) !== "logged-out";
-}
-
-export function loginDemoEmployee() {
-  sessionStorage.setItem(DEMO_LOGIN_KEY, "logged-in");
-  return getDemoEmployee();
-}
+const DEMO_SESSION_KEY = "commute-demo:employee-session";
+const DEMO_TOKEN = "demo-employee-01";
 
 export function getEmployeeSessionToken() {
-  return isDemoLoggedIn() ? DEMO_TOKEN : null;
+  return sessionStorage.getItem(DEMO_SESSION_KEY);
+}
+
+export function loginDemoEmployee(name, phone) {
+  const normalizedName = String(name || "").trim();
+  const normalizedPhone = String(phone || "").replace(/\D/g, "");
+
+  if (
+    normalizedName !== "테스트직원1" ||
+    normalizedPhone !== "01012345678"
+  ) {
+    throw new Error("이름 또는 전화번호를 확인해 주세요.");
+  }
+
+  sessionStorage.setItem(DEMO_SESSION_KEY, DEMO_TOKEN);
 }
 
 export function clearEmployeeSession() {
-  sessionStorage.setItem(DEMO_LOGIN_KEY, "logged-out");
+  sessionStorage.removeItem(DEMO_SESSION_KEY);
 }
 
 export async function getCurrentEmployee() {
-  if (!isDemoLoggedIn()) {
+  if (getEmployeeSessionToken() !== DEMO_TOKEN) {
     location.replace(
       new URL("../../employee/login.html", import.meta.url).href
     );
-
     return null;
   }
 
-  return getDemoEmployee();
+  return {
+    ...demoUsers[0],
+    name: "테스트직원1",
+    phone: "010-1234-5678",
+    job_title: demoUsers[0].position,
+    status: "active",
+    app_approval_status: "approved",
+  };
 }
 
 export async function logoutEmployee() {

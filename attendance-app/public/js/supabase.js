@@ -23,8 +23,7 @@ const demoAdmin = {
 };
 
 function isLoggedIn() {
-  // 첫 진입은 데모 계정으로 바로 입장합니다.
-  return sessionStorage.getItem(DEMO_LOGIN_KEY) !== "logged-out";
+  return true;
 }
 
 function unsupportedError(feature) {
